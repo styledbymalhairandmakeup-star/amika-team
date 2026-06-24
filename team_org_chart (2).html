@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amika Educator Team Directory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#f5f4f1;--surface:#fff;--border:rgba(0,0,0,0.09);--border-hover:rgba(0,0,0,0.18);--text:#1a1a1a;--text-2:#6b6b6b;--text-3:#a0a0a0;--tag-bg:#f0eeea;--tag-text:#555;--badge-bg:#e8f5ee;--badge-text:#1a6640;--lang-bg:#e8f0fb;--lang-text:#1a4080}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;padding:2rem 1rem 4rem}
+.page{max-width:920px;margin:0 auto}
+header{margin-bottom:2rem;padding-bottom:1.5rem;border-bottom:0.5px solid var(--border)}
+.header-top{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:.4rem}
+h1{font-size:22px;font-weight:600;letter-spacing:-.3px}
+.updated{font-size:11px;color:var(--text-3)}
+.subtitle{font-size:13px;color:var(--text-2)}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:2rem}
+.stat{background:var(--surface);border:0.5px solid var(--border);border-radius:10px;padding:12px 16px;flex:1;min-width:90px}
+.stat-num{font-size:22px;font-weight:600}
+.stat-label{font-size:11px;color:var(--text-2);margin-top:2px}
+.dept-label{font-size:10px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--text-3);margin-bottom:8px}
+.dept-card{background:var(--surface);border:0.5px solid var(--border);border-left:3px solid #1a1a1a;border-radius:12px;padding:16px}
+.dept-title-row{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.dept-icon{width:38px;height:38px;border-radius:50%;background:#f0eeea;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.dept-icon i{font-size:18px;color:#1a1a1a}
+.dept-name{font-size:14px;font-weight:500}
+.dept-subtitle{font-size:11px;color:var(--text-2);margin-top:1px}
+.team-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
+.team-member{background:var(--bg);border-radius:8px;padding:10px 12px;display:flex;align-items:center;gap:8px}
+.member-avatar{width:30px;height:30px;border-radius:50%;background:#1a1a1a;color:#fff;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:500;flex-shrink:0}
+.member-name{font-size:12px;font-weight:500}
+.member-role{font-size:10px;color:var(--text-2);margin-top:1px}
+.member-email{font-size:10px;color:var(--text-3);margin-top:2px}
+.divider-section{display:flex;align-items:center;gap:10px;margin:1.75rem 0 1.5rem}
+.divider-line{flex:1;height:0.5px;background:var(--border)}
+.divider-label{font-size:10px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--text-3);white-space:nowrap}
+.controls{display:flex;flex-direction:column;gap:10px;margin-bottom:1.5rem}
+.search-wrap{display:flex;align-items:center;gap:8px;background:var(--surface);border:0.5px solid var(--border);border-radius:10px;padding:0 12px}
+.search-wrap i{color:var(--text-3);font-size:16px}
+.search-wrap input{border:none;background:transparent;font-size:13px;font-family:inherit;color:var(--text);padding:11px 0;width:100%;outline:none}
+.search-wrap input::placeholder{color:var(--text-3)}
+.filters{display:flex;gap:6px;flex-wrap:wrap}
+.filter-btn{font-size:11px;font-family:inherit;padding:5px 12px;border-radius:20px;border:0.5px solid var(--border);background:transparent;color:var(--text-2);cursor:pointer;transition:all .15s}
+.filter-btn:hover{border-color:var(--border-hover);color:var(--text)}
+.filter-btn.active{background:var(--text);color:#fff;border-color:var(--text)}
+.rsm-block{margin-bottom:2rem}
+.rsm-header{display:flex;align-items:center;gap:12px;background:var(--surface);border:0.5px solid var(--border);border-radius:12px;padding:14px 16px;cursor:pointer;user-select:none;transition:border-color .15s}
+.rsm-header:hover{border-color:var(--border-hover)}
+.rsm-avatar{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;flex-shrink:0}
+.rsm-info{flex:1}
+.rsm-name{font-size:15px;font-weight:600}
+.rsm-title{font-size:12px;color:var(--text-2);margin-top:1px}
+.rsm-right{display:flex;align-items:center;gap:10px;margin-left:auto}
+.rsm-count{font-size:11px;color:var(--text-3)}
+.chevron{font-size:14px;color:var(--text-3);transition:transform .2s}
+.chevron.open{transform:rotate(180deg)}
+.connector{width:2px;height:16px;margin-left:20px;border-radius:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin-left:22px}
+.card{background:var(--surface);border:0.5px solid var(--border);border-radius:12px;padding:14px;cursor:pointer;transition:border-color .15s}
+.card:hover{border-color:var(--border-hover)}
+.card.open{border-color:rgba(0,0,0,.2)}
+.card-head{display:flex;align-items:center;gap:10px}
+.avatar{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;flex-shrink:0}
+.card-name{font-size:13px;font-weight:500}
+.card-role{font-size:11px;color:var(--text-2);margin-top:1px}
+.card-body{margin-top:12px;padding-top:12px;border-top:0.5px solid var(--border);display:none}
+.card.open .card-body{display:block}
+.row{display:flex;gap:6px;align-items:flex-start;margin-bottom:8px;font-size:12px}
+.lbl{color:var(--text-3);min-width:72px;flex-shrink:0;display:flex;align-items:center;gap:4px}
+.lbl i{font-size:12px}
+.val{color:var(--text);line-height:1.5}
+.tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:2px}
+.tag{font-size:11px;padding:2px 8px;border-radius:20px;background:var(--tag-bg);color:var(--tag-text)}
+.badge{font-size:11px;padding:2px 8px;border-radius:20px;background:var(--badge-bg);color:var(--badge-text)}
+.lang{font-size:11px;padding:2px 8px;border-radius:20px;background:var(--lang-bg);color:var(--lang-text)}
+.social-links{display:flex;gap:8px;flex-wrap:wrap;margin-top:2px}
+.ig{font-size:11px;text-decoration:none;display:flex;align-items:center;gap:3px}
+.ig:hover{text-decoration:underline}
+.email-link{font-size:11px;color:var(--text-2);text-decoration:none}
+.email-link:hover{text-decoration:underline}
+.placeholder{font-size:12px;color:var(--text-3);font-style:italic;margin-left:22px;padding:8px 0}
+.no-results{text-align:center;color:var(--text-3);font-size:13px;padding:3rem 0}
+@media(max-width:600px){.grid{margin-left:0}.stats{flex-direction:column}.team-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="page">
+
+<header>
+  <div class="header-top">
+    <h1>Amika Educator Team Directory</h1>
+    <span class="updated" id="updated-date"></span>
+  </div>
+  <p class="subtitle">Education department, RSMs &amp; contractors</p>
+</header>
+
+<div class="stats" id="stats"></div>
+
+<div class="dept-label">Education Department</div>
+<div class="dept-card">
+  <div class="dept-title-row">
+    <div class="dept-icon"><i class="ti ti-school" aria-hidden="true"></i></div>
+    <div>
+      <div class="dept-name">Amika Education</div>
+      <div class="dept-subtitle">Corporate team overseeing all education globally</div>
+    </div>
+  </div>
+  <div class="team-grid">
+    <div class="team-member">
+      <div class="member-avatar">AS</div>
+      <div><div class="member-name">Annie Shell</div><div class="member-role">Director of Education</div><div class="member-email">annie.shell@loveamika.com</div></div>
+    </div>
+    <div class="team-member">
+      <div class="member-avatar">MJ</div>
+      <div><div class="member-name">Mallory Jones</div><div class="member-role">Global Education + Events Specialist</div><div class="member-email">mallory.jones@loveamika.com</div></div>
+    </div>
+    <div class="team-member">
+      <div class="member-avatar">PH</div>
+      <div><div class="member-name">Paige Henry</div><div class="member-role">Education Manager</div><div class="member-email">paige.henry@loveamika.com</div></div>
+    </div>
+    <div class="team-member">
+      <div class="member-avatar">RM</div>
+      <div><div class="member-name">Rachel Marlette</div><div class="member-role">Education Coordinator</div><div class="member-email">rachel.marlette@loveamika.com</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="divider-section">
+  <div class="divider-line"></div>
+  <div class="divider-label">RSMs + Contractors</div>
+  <div class="divider-line"></div>
+</div>
+
+<div class="controls">
+  <div class="search-wrap">
+    <i class="ti ti-search" aria-hidden="true"></i>
+    <input type="text" id="search" placeholder="Search by name, location, specialty, business..." oninput="render()">
+  </div>
+  <div class="filters" id="filters"></div>
+</div>
+
+<div id="root"></div>
+
+</div>
+<script>
+document.getElementById('updated-date').textContent='Last updated '+new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+
+const COLORS=[
+  {bg:'#FBEAF0',text:'#8B1A4A',border:'#D4537E'},
+  {bg:'#F0EAFB',text:'#5B21B6',border:'#7C3AED'},
+  {bg:'#EAF1FB',text:'#1D40AE',border:'#3B6FE8'},
+  {bg:'#FEF3E8',text:'#92400E',border:'#F97316'},
+];
+
+function makeEmail(name){
+  const parts=name.toLowerCase().replace(/[^a-z\s]/g,'').trim().split(/\s+/);
+  return parts[0]+'.'+parts[parts.length-1]+'@loveamika.com';
+}
+
+const data=[
+  {id:'rsm1',name:'Sabrina Sanborn',title:'Sr Pro Sales Manager East',avatar:'SS',colorIdx:0,contractors:[
+    {id:'c3',name:'Meredith Moyer-Fick',title:'Brand Educator',location:'Thorold, ON',tenure:'1.5 years',business:'Own salon',classes:'5 classes taught',specialties:['Blonding'],social:{instagram:'@Salon_Meredith'}},
+    {id:'c12',name:'David Ovalles',title:'Pro Educator',location:'Cranston, RI',tenure:'4 years',business:'Saint Hair+ Co',classes:'15 classes taught',specialties:['Extensions','Formal Event Styling','Blonding'],strengths:['Strong styling skills','Great option for a blitz'],social:{instagram:'@hairbydava'}},
+    {id:'c18',name:'Christina Cruise',title:'Brand Educator',location:'Delray Beach, FL',tenure:'3 years',business:'Sola Salon Studio',classes:'6 classes · AMFT tour stop',specialties:['Colour'],strengths:['Great at in-person events','Great option for blitz'],social:{instagram:'@christina_cruise'}},
+  ]},
+  {id:'rsm2',name:'Lindsay McNally',title:'RSM Canada',avatar:'LM',colorIdx:1,contractors:[
+    {id:'c5',name:'Lauren Bourke',title:'Pro Educator',location:'Edmonton, AB',tenure:'3 years',business:'Salon suite lease, St. Albert AB',classes:'35–45 classes taught',specialties:['Colour','Hair Extensions'],strengths:['Amazing educator','Strong PK skills'],social:{instagram:'@glosshairbylaur'}},
+    {id:'c7',name:'Alison Kincaid',title:'Pro Educator',location:'Winnipeg, MB',tenure:'3 years',business:'Ruby and Sage Studio',classes:'25–30 classes taught',specialties:['Cutting','Colouring','Styling & Bridal','Weft Extension Installs'],strengths:['Amazing PK skills','Great virtual educator','Strong styling skills','Great for blitz or in-person events'],social:{instagram:'@rubyandsagestudio'}},
+    {id:'c8',name:'Danika Gayle',title:'Brand Educator',location:'Kelowna, BC',tenure:'3 years',business:'Suite at Sanctioned Hair Salon',classes:'5 classes taught',specialties:['Blowdrying','Extensions','Festival Braiding'],social:{instagram:'@Sanctioned.hairsalon'}},
+    {id:'c10',name:'Stephanie Choquette',title:'Lead Pro Educator',location:'Montréal, QC',tenure:'13 years',business:'Own salon',classes:'60 classes taught',specialties:['Colour'],languages:['French (primary)','English'],social:{instagram:'@steph.cho'}},
+    {id:'c11',name:'Cyprys Swinburne',title:'Pro Educator',location:'Mission, BC',tenure:'4 years',business:'Salon owner',classes:'30 classes taught',specialties:['Blonding','Extensions','Updos'],strengths:['Down to earth','Great PK','Great virtual class option'],social:{instagram:'@Hairbycyp'}},
+    {id:'c14',name:'Olivia Caines',title:'Brand Educator',location:'Mission, BC',tenure:'2 years',business:"Cyprys Swinburne's salon",classes:'3 classes taught',specialties:['Blonding','Extensions'],social:{instagram:'@_hairby0livia'}},
+  ]},
+  {id:'rsm3',name:'Cari Keyes',title:'RSM Midwest',avatar:'CK',colorIdx:2,contractors:[
+    {id:'c2',name:'Katie Fields',title:'Pro Educator',location:'Brilliant, AL',tenure:'Just under 5 years',business:'The Grove Beauty Collective',classes:'1 class taught',specialties:['Balayage','Natural Lived-In Color'],social:{instagram:'@beauty_by_evakatelynn'}},
+    {id:'c6',name:'Sena Appert',title:'Pro Educator',location:'Minnesota',tenure:'2 years',classes:'10 classes taught',specialties:['Cutting','Extensions','Reds'],strengths:['Amazing educator','Great PK','Works on all hair textures'],social:{instagram:'@hairbysena'}},
+    {id:'c9',name:'Kara Overby',title:'Brand Educator',location:'Russell Springs, KY',tenure:'1 year',business:'Home salon',classes:'1 class · 8 store visits',specialties:['Updos','Formal Styling'],strengths:['Great at content creation','PK skills'],social:{instagram:'@hairly_beth_quinn'}},
+    {id:'c13',name:'Derek Viers',title:'Pro Educator',location:'Saginaw, MI',tenure:'3 years',business:'Studio suite + beauty school instructor',classes:'15 classes · AMFT tour stop',specialties:['Colour'],strengths:['Communication','Great at in-person events','Amazing PK skills','Great for virtual classes & blitz'],social:{instagram:'@DerekThomasViers'}},
+    {id:'c17',name:'Jasmine Vallejo',title:'Brand Educator',location:'Oklahoma',tenure:'2 years',business:'Chair lease in salon suite',classes:'3 classes · AMFT blitz',specialties:[],strengths:['Great blitz option'],social:{instagram:'@Jasmine.loveamika'}},
+    {id:'c19',name:'Sarah Marie Sherrard',title:'Pro Educator',location:'Louisville, KY',tenure:'3 years',business:'Booth rental at Hair Montage Salon',classes:'35 classes taught',specialties:['Colour','Blonding'],strengths:['Great at events','Super friendly','Content creation','Amazing option for blitz'],social:{instagram:'@sarahmarie.stylist'}},
+  ]},
+  {id:'rsm4',name:'Alexandria Estoesta',title:'RSM West',avatar:'AE',colorIdx:3,contractors:[
+    {id:'c1',name:'Mallory Jones',title:'Lead Pro Educator',location:'Portland, OR',tenure:'8 years',classes:'100+ classes taught',specialties:['Session Work','Photography','Updos','Braids','Cutting','All Hair Textures'],badges:['Platform Certified'],social:{instagram:'@styledbymal_'}},
+    {id:'c4',name:'Erika Garcia',title:'Pro Educator',location:'Ontario, Southern CA',tenure:'2 years',business:'Vault Hair Co',classes:'8 classes taught',specialties:['Lived-In Color'],strengths:['Great at in-person events','Friendly','Detail oriented'],languages:['Spanish (primary)','English'],social:{instagram:'@Erikaflores.hair'}},
+    {id:'c15',name:'Lindsay Cohen',title:'Lead Pro Educator',location:'Scottsdale, AZ',tenure:'7 years',business:'Home salon + bridal business',classes:'40 classes taught',specialties:['Styling','Colour','Extensions'],strengths:['Bridal','Stage work','Great PK','Great option for events'],badges:['Platform Certified'],social:{instagram:'@alldoneupbylindsay'}},
+    {id:'c16',name:'Anastasia Krotova',title:'Brand Educator',location:'Vacaville, CA',tenure:'3 years',business:'Suite owner',classes:'2 classes taught',specialties:['Colour','Styling','Curly Hair'],social:{instagram:'@ana.thebrand'}},
+  ]},
+];
+
+const allSpecialties=[...new Set(data.flatMap(r=>r.contractors.flatMap(c=>c.specialties||[])))].sort();
+let activeFilter=null,openRSMs=new Set(data.map(r=>r.id)),openCards=new Set();
+
+function getInitials(n){return n.split(' ').map(w=>w[0]).join('').slice(0,2)}
+function match(c,q){
+  const s=q.toLowerCase();
+  return[c.name,c.location||'',c.title||'',c.business||'',makeEmail(c.name),...(c.specialties||[]),...(c.strengths||[]),...(c.languages||[])].some(v=>v.toLowerCase().includes(s));
+}
+
+function buildStats(){
+  const total=data.reduce((a,r)=>a+r.contractors.length,0);
+  const certified=data.reduce((a,r)=>a+r.contractors.filter(c=>c.badges&&c.badges.length).length,0);
+  document.getElementById('stats').innerHTML=`
+    <div class="stat"><div class="stat-num">4</div><div class="stat-label">Team members</div></div>
+    <div class="stat"><div class="stat-num">${data.length}</div><div class="stat-label">RSMs</div></div>
+    <div class="stat"><div class="stat-num">${total}</div><div class="stat-label">Contractors</div></div>
+    <div class="stat"><div class="stat-num">${allSpecialties.length}</div><div class="stat-label">Specialties</div></div>
+    <div class="stat"><div class="stat-num">${certified}</div><div class="stat-label">Platform certified</div></div>
+  `;
+}
+
+function buildFilters(){
+  const wrap=document.getElementById('filters');wrap.innerHTML='';
+  ['All',...allSpecialties].forEach(s=>{
+    const b=document.createElement('button');
+    b.className='filter-btn'+((!activeFilter&&s==='All')||activeFilter===s?' active':'');
+    b.textContent=s;b.onclick=()=>{activeFilter=s==='All'?null:s;render()};
+    wrap.appendChild(b);
+  });
+}
+
+function render(){
+  buildFilters();
+  const q=document.getElementById('search').value.trim();
+  const root=document.getElementById('root');root.innerHTML='';
+  data.forEach(rsm=>{
+    const color=COLORS[rsm.colorIdx];
+    let contractors=rsm.contractors;
+    if(activeFilter)contractors=contractors.filter(c=>(c.specialties||[]).includes(activeFilter));
+    if(q)contractors=contractors.filter(c=>match(c,q));
+    const isOpen=openRSMs.has(rsm.id);
+    const block=document.createElement('div');block.className='rsm-block';
+    const hdr=document.createElement('div');hdr.className='rsm-header';
+    hdr.style.borderLeft=`3px solid ${color.border}`;
+    hdr.innerHTML=`
+      <div class="rsm-avatar" style="background:${color.bg};color:${color.text}">${rsm.avatar}</div>
+      <div class="rsm-info"><div class="rsm-name">${rsm.name}</div><div class="rsm-title">${rsm.title}</div></div>
+      <div class="rsm-right">
+        <span class="rsm-count">${contractors.length} contractor${contractors.length!==1?'s':''}</span>
+        <i class="ti ti-chevron-down chevron${isOpen?' open':''}"></i>
+      </div>`;
+    hdr.onclick=()=>{openRSMs.has(rsm.id)?openRSMs.delete(rsm.id):openRSMs.add(rsm.id);render()};
+    block.appendChild(hdr);
+    if(isOpen){
+      const conn=document.createElement('div');conn.className='connector';conn.style.background=color.border;conn.style.marginLeft='20px';block.appendChild(conn);
+      if(!contractors.length){
+        const p=document.createElement('div');p.className='placeholder';p.textContent='No contractors yet.';block.appendChild(p);
+      } else {
+        const grid=document.createElement('div');grid.className='grid';
+        contractors.forEach(c=>{
+          const isExp=openCards.has(c.id);
+          const card=document.createElement('div');card.className='card'+(isExp?' open':'');
+          if(isExp)card.style.borderColor=color.border;
+          const email=makeEmail(c.name);
+          const ig=c.social&&c.social.instagram?`<a class="ig" href="https://instagram.com/${c.social.instagram.replace('@','')}" target="_blank" style="color:${color.text}"><i class="ti ti-brand-instagram" style="font-size:12px"></i>${c.social.instagram}</a>`:'';
+          const badges=(c.badges||[]).map(b=>`<span class="badge">${b}</span>`).join('');
+          const langs=(c.languages||[]).map(l=>`<span class="lang">${l}</span>`).join('');
+          const specs=(c.specialties||[]).map(s=>`<span class="tag">${s}</span>`).join('');
+          const strens=(c.strengths||[]).map(s=>`<span class="tag">${s}</span>`).join('');
+          card.innerHTML=`
+            <div class="card-head">
+              <div class="avatar" style="background:${color.bg};color:${color.text}">${getInitials(c.name)}</div>
+              <div><div class="card-name">${c.name}</div><div class="card-role">${[c.title,c.location].filter(Boolean).join(' · ')}</div></div>
+            </div>
+            <div class="card-body">
+              <div class="row"><span class="lbl"><i class="ti ti-mail"></i>Email</span><a class="email-link" href="mailto:${email}">${email}</a></div>
+              <div class="row"><span class="lbl"><i class="ti ti-clock"></i>Tenure</span><span class="val">${c.tenure}</span></div>
+              ${c.classes?`<div class="row"><span class="lbl"><i class="ti ti-school"></i>Classes</span><span class="val">${c.classes}</span></div>`:''}
+              ${c.business?`<div class="row"><span class="lbl"><i class="ti ti-building"></i>Business</span><span class="val">${c.business}</span></div>`:''}
+              ${specs?`<div class="row"><span class="lbl"><i class="ti ti-star"></i>Specialties</span><div><div class="tags">${specs}</div></div></div>`:''}
+              ${strens?`<div class="row"><span class="lbl"><i class="ti ti-bolt"></i>Strengths</span><div><div class="tags">${strens}</div></div></div>`:''}
+              ${langs?`<div class="row"><span class="lbl"><i class="ti ti-language"></i>Languages</span><div><div class="tags">${langs}</div></div></div>`:''}
+              ${badges?`<div class="row"><span class="lbl"><i class="ti ti-rosette"></i>Badges</span><div class="tags">${badges}</div></div>`:''}
+              ${ig?`<div class="row"><span class="lbl"><i class="ti ti-brand-instagram"></i>Instagram</span><div class="social-links">${ig}</div></div>`:''}
+            </div>`;
+          card.onclick=()=>{openCards.has(c.id)?openCards.delete(c.id):openCards.add(c.id);render()};
+          grid.appendChild(card);
+        });
+        block.appendChild(grid);
+      }
+    }
+    root.appendChild(block);
+  });
+}
+
+buildStats();
+render();
+</script>
+</body>
+</html>
